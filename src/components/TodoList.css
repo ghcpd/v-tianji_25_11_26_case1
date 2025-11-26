@@ -1,12 +1,64 @@
 .todo-list {
-  margin-top: 20px;
+  margin-top: 24px;
+  min-height: 200px;
 }
 
 .todo-list-empty {
   text-align: center;
-  padding: 40px 20px;
-  color: #999;
-  font-size: 16px;
+  padding: 60px 20px;
+  color: #888;
+  background-color: #fafafa;
+  border: 2px dashed #ddd;
+  border-radius: 10px;
+  animation: fadeIn 0.5s ease-in;
+}
+
+.empty-icon {
+  font-size: 64px;
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.todo-list-empty h3 {
+  font-size: 20px;
+  color: #555;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.todo-list-empty p {
+  font-size: 15px;
+  color: #888;
+  line-height: 1.6;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .todo-list-empty {
+    padding: 40px 15px;
+  }
+
+  .empty-icon {
+    font-size: 48px;
+  }
+
+  .todo-list-empty h3 {
+    font-size: 18px;
+  }
+
+  .todo-list-empty p {
+    font-size: 14px;
+  }
 }
 
 

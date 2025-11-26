@@ -8,6 +8,7 @@ import StatsPanel from './components/StatsPanel';
 function App() {
   const [todos, setTodos] = useState([]);
   const [filter, setFilter] = useState('all');
+  const [notification, setNotification] = useState('');
 
   useEffect(() => {
     const savedTodos = localStorage.getItem('todos');
@@ -30,6 +31,7 @@ function App() {
         priority: 'medium'
       };
       setTodos([...todos, newTodo]);
+      showNotification('Todo added successfully');
     }
   };
 
@@ -41,16 +43,25 @@ function App() {
 
   const deleteTodo = (id) => {
     setTodos(todos.filter(todo => todo.id !== id));
+    showNotification('Todo deleted');
   };
 
   const updateTodoText = (id, newText) => {
     setTodos(todos.map(todo =>
       todo.id === id ? { ...todo, text: newText } : todo
     ));
+    showNotification('Todo updated');
   };
 
   const clearCompleted = () => {
+    const completedCount = todos.filter(todo => todo.completed).length;
     setTodos(todos.filter(todo => !todo.completed));
+    showNotification(`${completedCount} completed todo${completedCount !== 1 ? 's' : ''} cleared`);
+  };
+
+  const showNotification = (message) => {
+    setNotification(message);
+    setTimeout(() => setNotification(''), 3000);
   };
 
   const filteredTodos = todos.filter(todo => {
@@ -72,7 +83,7 @@ function App() {
         <p>Manage your tasks efficiently</p>
       </header>
       
-      <div className="app-container">
+      <main className="app-container">
         <StatsPanel stats={stats} />
         
         <AddTodoForm onAdd={addTodo} />
@@ -90,11 +101,21 @@ function App() {
         />
         
         {stats.completed > 0 && (
-          <button onClick={clearCompleted} className="clear-button">
-            Clear Completed
+          <button 
+            onClick={clearCompleted} 
+            className="clear-button"
+            aria-label={`Clear ${stats.completed} completed todo${stats.completed !== 1 ? 's' : ''}`}
+          >
+            Clear Completed ({stats.completed})
           </button>
         )}
-      </div>
+
+        {notification && (
+          <div className="notification" role="status" aria-live="polite">
+            {notification}
+          </div>
+        )}
+      </main>
     </div>
   );
 }
