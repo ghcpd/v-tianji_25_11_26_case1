@@ -25,5 +25,10 @@
   border-color: #667eea;
 }
 
+.filter-button:focus {
+  outline: 3px solid rgba(102, 126, 234, 0.25);
+  outline-offset: 2px;
+}
+
 
 

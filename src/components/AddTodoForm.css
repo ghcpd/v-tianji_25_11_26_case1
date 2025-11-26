@@ -32,5 +32,10 @@
   background-color: #5568d3;
 }
 
+.add-todo-button:focus {
+  outline: 3px solid rgba(102, 126, 234, 0.25);
+  outline-offset: 2px;
+}
+
 
 
