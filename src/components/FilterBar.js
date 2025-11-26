@@ -15,6 +15,8 @@ const FilterBar = ({ currentFilter, onFilterChange }) => {
           key={filter.id}
           onClick={() => onFilterChange(filter.id)}
           className={`filter-button ${currentFilter === filter.id ? 'active' : ''}`}
+          aria-pressed={currentFilter === filter.id}
+          aria-label={`Show ${filter.label} todos`}
         >
           {filter.label}
         </button>

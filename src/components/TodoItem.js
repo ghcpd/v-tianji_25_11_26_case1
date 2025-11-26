@@ -1,18 +1,28 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import './TodoItem.css';
 
 const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
   const [isEditing, setIsEditing] = useState(false);
   const [editText, setEditText] = useState(todo.text);
 
+  useEffect(() => {
+    setEditText(todo.text);
+  }, [todo.text]);
+
   const handleEdit = () => {
     setIsEditing(true);
   };
 
   const handleSave = () => {
-    if (editText.trim()) {
-      onUpdate(todo.id, editText.trim());
-      setIsEditing(false);
+    const text = editText.trim();
+    if (text) {
+      onUpdate(todo.id, text);
+    }
+    // Always exit editing mode on save/blur, even if empty
+    setIsEditing(false);
+    // If the text was empty we also reset the input back to the todo text
+    if (!text) {
+      setEditText(todo.text);
     }
   };
 
@@ -64,6 +74,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={handleEdit}
               className="todo-action-btn edit-btn"
               title="Edit todo"
+              aria-label={`Edit ${todo.text}`}
             >
               ✏️
             </button>
@@ -71,6 +82,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={() => onDelete(todo.id)}
               className="todo-action-btn delete-btn"
               title="Delete todo"
+              aria-label={`Delete ${todo.text}`}
             >
               🗑️
             </button>
