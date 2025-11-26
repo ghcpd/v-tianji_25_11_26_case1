@@ -5,15 +5,15 @@ import TodoItem from './TodoItem';
 const TodoList = ({ todos, onToggle, onDelete, onUpdate }) => {
   if (todos.length === 0) {
     return (
-      <div className="todo-list-empty">
+      <div className="todo-list-empty" role="status" aria-live="polite">
         <p>No todos found. Add one to get started!</p>
       </div>
     );
   }
 
   return (
-    <div className="todo-list">
-      {todos.map(todo => (
+    <ul className="todo-list" aria-live="polite">
+      {todos.map((todo) => (
         <TodoItem
           key={todo.id}
           todo={todo}
@@ -22,7 +22,7 @@ const TodoList = ({ todos, onToggle, onDelete, onUpdate }) => {
           onUpdate={onUpdate}
         />
       ))}
-    </div>
+    </ul>
   );
 };
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import './App.css';
 import TodoList from './components/TodoList';
 import AddTodoForm from './components/AddTodoForm';
@@ -8,11 +8,23 @@ import StatsPanel from './components/StatsPanel';
 function App() {
   const [todos, setTodos] = useState([]);
   const [filter, setFilter] = useState('all');
+  const [searchTerm, setSearchTerm] = useState('');
+  const [sortOption, setSortOption] = useState('created-desc');
+  const [lastActionMessage, setLastActionMessage] = useState('');
+
+  const PRIORITY_ORDER = useMemo(() => ({ high: 0, medium: 1, low: 2 }), []);
 
   useEffect(() => {
-    const savedTodos = localStorage.getItem('todos');
-    if (savedTodos) {
-      setTodos(JSON.parse(savedTodos));
+    try {
+      const savedTodos = localStorage.getItem('todos');
+      if (savedTodos) {
+        const parsed = JSON.parse(savedTodos);
+        if (Array.isArray(parsed)) {
+          setTodos(parsed);
+        }
+      }
+    } catch (error) {
+      console.warn('Failed to load todos from localStorage:', error);
     }
   }, []);
 
@@ -20,50 +32,121 @@ function App() {
     localStorage.setItem('todos', JSON.stringify(todos));
   }, [todos]);
 
-  const addTodo = (text) => {
-    if (text.trim()) {
-      const newTodo = {
-        id: Date.now(),
-        text: text.trim(),
-        completed: false,
-        createdAt: new Date().toISOString(),
-        priority: 'medium'
-      };
-      setTodos([...todos, newTodo]);
+  const addTodo = (text, priority = 'medium') => {
+    const normalized = text.trim();
+    if (!normalized) {
+      setLastActionMessage('Todo cannot be empty.');
+      return { success: false, error: 'empty' };
     }
+
+    const exists = todos.some(
+      (todo) => todo.text.trim().toLowerCase() === normalized.toLowerCase()
+    );
+    if (exists) {
+      setLastActionMessage('Todo already exists.');
+      return { success: false, error: 'duplicate' };
+    }
+
+    const newTodo = {
+      id: Date.now(),
+      text: normalized,
+      completed: false,
+      createdAt: new Date().toISOString(),
+      priority: priority || 'medium'
+    };
+    // newest at top
+    setTodos([newTodo, ...todos]);
+    setLastActionMessage('Todo added.');
+    return { success: true };
   };
 
   const toggleTodo = (id) => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, completed: !todo.completed } : todo
-    ));
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id ? { ...todo, completed: !todo.completed } : todo
+      )
+    );
   };
 
   const deleteTodo = (id) => {
-    setTodos(todos.filter(todo => todo.id !== id));
+    setTodos((prev) => prev.filter((todo) => todo.id !== id));
+    setLastActionMessage('Todo deleted.');
   };
 
-  const updateTodoText = (id, newText) => {
-    setTodos(todos.map(todo =>
-      todo.id === id ? { ...todo, text: newText } : todo
-    ));
+  const updateTodo = (id, newText, newPriority) => {
+    const normalized = newText.trim();
+    if (!normalized) {
+      setLastActionMessage('Todo cannot be empty.');
+      return { success: false, error: 'empty' };
+    }
+
+    const exists = todos.some(
+      (todo) =>
+        todo.id !== id &&
+        todo.text.trim().toLowerCase() === normalized.toLowerCase()
+    );
+    if (exists) {
+      setLastActionMessage('Another todo with this text exists.');
+      return { success: false, error: 'duplicate' };
+    }
+
+    setTodos((prev) =>
+      prev.map((todo) =>
+        todo.id === id
+          ? {
+              ...todo,
+              text: normalized,
+              priority: newPriority || todo.priority || 'medium'
+            }
+          : todo
+      )
+    );
+    setLastActionMessage('Todo updated.');
+    return { success: true };
   };
 
   const clearCompleted = () => {
-    setTodos(todos.filter(todo => !todo.completed));
+    setTodos((prev) => prev.filter((todo) => !todo.completed));
+    setLastActionMessage('Completed todos cleared.');
   };
+  
+  const filteredAndSortedTodos = useMemo(() => {
+    const byFilter = todos.filter((todo) => {
+      if (filter === 'active') return !todo.completed;
+      if (filter === 'completed') return todo.completed;
+      return true;
+    });
 
-  const filteredTodos = todos.filter(todo => {
-    if (filter === 'active') return !todo.completed;
-    if (filter === 'completed') return todo.completed;
-    return true;
-  });
+    const bySearch = searchTerm
+      ? byFilter.filter((todo) =>
+          todo.text.toLowerCase().includes(searchTerm.toLowerCase())
+        )
+      : byFilter;
 
-  const stats = {
+    const priorityRank = PRIORITY_ORDER;
+
+    const sorted = [...bySearch].sort((a, b) => {
+      switch (sortOption) {
+        case 'priority-desc':
+          return (priorityRank[a.priority] ?? 1) - (priorityRank[b.priority] ?? 1);
+        case 'priority-asc':
+          return (priorityRank[b.priority] ?? 1) - (priorityRank[a.priority] ?? 1);
+        case 'created-asc':
+          return new Date(a.createdAt) - new Date(b.createdAt);
+        case 'created-desc':
+        default:
+          return new Date(b.createdAt) - new Date(a.createdAt);
+      }
+    });
+
+    return sorted;
+  }, [todos, filter, searchTerm, sortOption, PRIORITY_ORDER]);
+
+  const stats = useMemo(() => ({
     total: todos.length,
     active: todos.filter(t => !t.completed).length,
     completed: todos.filter(t => t.completed).length
-  };
+  }), [todos]);
 
   return (
     <div className="app">
@@ -74,23 +157,27 @@ function App() {
       
       <div className="app-container">
         <StatsPanel stats={stats} />
-        
-        <AddTodoForm onAdd={addTodo} />
-        
+
+        <AddTodoForm onAdd={addTodo} lastActionMessage={lastActionMessage} />
+
         <FilterBar 
           currentFilter={filter} 
           onFilterChange={setFilter} 
+          searchTerm={searchTerm}
+          onSearchChange={setSearchTerm}
+          sortOption={sortOption}
+          onSortChange={setSortOption}
         />
-        
+
         <TodoList
-          todos={filteredTodos}
+          todos={filteredAndSortedTodos}
           onToggle={toggleTodo}
           onDelete={deleteTodo}
-          onUpdate={updateTodoText}
+          onUpdate={updateTodo}
         />
         
         {stats.completed > 0 && (
-          <button onClick={clearCompleted} className="clear-button">
+          <button onClick={clearCompleted} className="clear-button" aria-label="Clear completed todos" type="button">
             Clear Completed
           </button>
         )}

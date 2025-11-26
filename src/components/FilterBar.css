@@ -1,18 +1,26 @@
 .filter-bar {
   display: flex;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 20px;
-  justify-content: center;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 10px;
 }
 
 .filter-button {
   padding: 8px 16px;
   background-color: #f0f0f0;
   border: 1px solid #ddd;
-  border-radius: 5px;
+  border-radius: 999px;
   cursor: pointer;
   font-size: 14px;
   color: #333;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .filter-button:hover {
@@ -23,6 +31,51 @@
   background-color: #667eea;
   color: white;
   border-color: #667eea;
+  box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+.filter-utils {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.filter-search,
+.filter-sort {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+}
+
+.filter-search:focus,
+.filter-sort:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+@media (max-width: 768px) {
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-buttons,
+  .filter-utils {
+    width: 100%;
+  }
+
+  .filter-utils {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-search,
+  .filter-sort {
+    width: 100%;
+  }
 }
 
 
