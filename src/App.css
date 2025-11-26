@@ -1,49 +1,150 @@
 .app {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 20px;
+  padding: 20px 10px;
+  display: flex;
+  flex-direction: column;
 }
 
 .app-header {
   text-align: center;
   color: white;
   margin-bottom: 30px;
+  animation: slideDown 0.5s ease-out;
 }
 
 .app-header h1 {
   font-size: 48px;
   margin-bottom: 10px;
-  font-weight: bold;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
 .app-header p {
   font-size: 18px;
-  opacity: 0.9;
+  opacity: 0.95;
+  margin: 0;
 }
 
 .app-container {
   max-width: 800px;
   margin: 0 auto;
+  width: 100%;
   background: white;
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 30px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.5s ease-out 0.1s both;
 }
 
 .clear-button {
-  margin-top: 20px;
-  padding: 10px 20px;
+  margin-top: 25px;
+  padding: 12px 24px;
   background-color: #ff6b6b;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 6px;
   cursor: pointer;
   font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  width: 100%;
 }
 
 .clear-button:hover {
   background-color: #ee5a5a;
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);
+  transform: translateY(-2px);
 }
+
+.clear-button:active {
+  transform: translateY(0);
+}
+
+.clear-button:focus {
+  outline: 2px solid #ff6b6b;
+  outline-offset: 2px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 36px;
+  }
+
+  .app-header p {
+    font-size: 16px;
+  }
+
+  .app-container {
+    padding: 20px;
+    margin: 0 10px;
+    border-radius: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 15px 5px;
+  }
+
+  .app-header {
+    margin-bottom: 25px;
+  }
+
+  .app-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+  }
+
+  .app-header p {
+    font-size: 14px;
+  }
+
+  .app-container {
+    padding: 15px;
+    margin: 0 5px;
+    border-radius: 8px;
+  }
+
+  .clear-button {
+    margin-top: 20px;
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 400px) {
+  .app-header h1 {
+    font-size: 24px;
+  }
+
+  .app-container {
+    padding: 12px;
+  }
+}
+
 
 
 
