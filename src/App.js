@@ -50,7 +50,10 @@ function App() {
   };
 
   const clearCompleted = () => {
-    setTodos(todos.filter(todo => !todo.completed));
+    if (todos.filter(todo => todo.completed).length === 0) return;
+    if (window.confirm('Clear all completed todos?')) {
+      setTodos(todos.filter(todo => !todo.completed));
+    }
   };
 
   const filteredTodos = todos.filter(todo => {

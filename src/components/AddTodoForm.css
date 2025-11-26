@@ -32,5 +32,15 @@
   background-color: #5568d3;
 }
 
+.add-todo-button:focus {
+  outline: 3px solid rgba(102, 126, 234, 0.35);
+}
+
+.add-todo-button:disabled,
+.add-todo-button[aria-disabled="true"] {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
 
 

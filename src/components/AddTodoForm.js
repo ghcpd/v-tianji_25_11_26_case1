@@ -21,7 +21,7 @@ const AddTodoForm = ({ onAdd }) => {
         placeholder="Add a new todo..."
         className="add-todo-input"
       />
-      <button type="submit" className="add-todo-button">
+      <button type="submit" className="add-todo-button" disabled={!input.trim()} aria-disabled={!input.trim()}>
         Add
       </button>
     </form>
