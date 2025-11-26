@@ -39,15 +39,35 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
       />
       
       {isEditing ? (
-        <input
-          type="text"
-          value={editText}
-          onChange={(e) => setEditText(e.target.value)}
-          onBlur={handleSave}
-          onKeyDown={handleKeyPress}
-          className="todo-edit-input"
-          autoFocus
-        />
+        <div className="todo-editing">
+          <input
+            type="text"
+            value={editText}
+            onChange={(e) => setEditText(e.target.value)}
+            onKeyDown={handleKeyPress}
+            className="todo-edit-input"
+            autoFocus
+            aria-label="Edit todo"
+          />
+          <div className="edit-controls">
+            <button
+              onClick={handleSave}
+              className="todo-action-btn save-btn"
+              title="Save"
+              aria-label="Save edited todo"
+            >
+              ✅
+            </button>
+            <button
+              onClick={handleCancel}
+              className="todo-action-btn cancel-btn"
+              title="Cancel"
+              aria-label="Cancel editing todo"
+            >
+              ✖️
+            </button>
+          </div>
+        </div>
       ) : (
         <span
           className="todo-text"
@@ -64,6 +84,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={handleEdit}
               className="todo-action-btn edit-btn"
               title="Edit todo"
+              aria-label={`Edit todo ${todo.text}`}
             >
               ✏️
             </button>
@@ -71,6 +92,7 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
               onClick={() => onDelete(todo.id)}
               className="todo-action-btn delete-btn"
               title="Delete todo"
+              aria-label={`Delete todo ${todo.text}`}
             >
               🗑️
             </button>
