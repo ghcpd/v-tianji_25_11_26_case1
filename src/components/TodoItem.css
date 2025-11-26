@@ -40,6 +40,33 @@
   outline: none;
 }
 
+.todo-editing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+}
+
+.edit-controls {
+  display: flex;
+  gap: 6px;
+  margin-left: 6px;
+}
+
+.save-btn, .cancel-btn {
+  background-color: #667eea;
+  color: white;
+  padding: 6px 8px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background-color: #ccc;
+  color: #333;
+}
+
 .todo-actions {
   display: flex;
   gap: 10px;
