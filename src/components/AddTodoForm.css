@@ -1,35 +1,133 @@
+.add-todo-form-container {
+  margin-bottom: 25px;
+}
+
 .add-todo-form {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.input-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .add-todo-input {
-  flex: 1;
-  padding: 12px;
+  width: 100%;
+  padding: 14px;
   font-size: 16px;
   border: 2px solid #ddd;
-  border-radius: 5px;
+  border-radius: 8px;
   outline: none;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.add-todo-input:hover {
+  border-color: #bbb;
+  background-color: #fff;
 }
 
 .add-todo-input:focus {
   border-color: #667eea;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.add-todo-input.error {
+  border-color: #ff6b6b;
+  background-color: #fff5f5;
+}
+
+.add-todo-input.error:focus {
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+}
+
+.char-count {
+  font-size: 12px;
+  color: #888;
+  text-align: right;
+  transition: color 0.3s ease;
+}
+
+.char-count.warning {
+  color: #ff9800;
+  font-weight: 600;
 }
 
 .add-todo-button {
-  padding: 12px 24px;
+  padding: 14px 28px;
   background-color: #667eea;
   color: white;
   border: none;
-  border-radius: 5px;
+  border-radius: 8px;
   font-size: 16px;
-  font-weight: bold;
+  font-weight: 600;
   cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
-.add-todo-button:hover {
+.add-todo-button:hover:not(:disabled) {
   background-color: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.add-todo-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(102, 126, 234, 0.3);
+}
+
+.add-todo-button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+  box-shadow: none;
+}
+
+.add-todo-button:focus {
+  outline: 3px solid rgba(102, 126, 234, 0.5);
+  outline-offset: 2px;
+}
+
+.error-message {
+  color: #d32f2f;
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 8px;
+  padding: 10px 14px;
+  background-color: #ffebee;
+  border-left: 4px solid #d32f2f;
+  border-radius: 4px;
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .add-todo-form {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .add-todo-button {
+    width: 100%;
+    padding: 14px;
+  }
+
+  .input-wrapper {
+    width: 100%;
+  }
 }
 
 

@@ -13,6 +13,9 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
     if (editText.trim()) {
       onUpdate(todo.id, editText.trim());
       setIsEditing(false);
+    } else {
+      setEditText(todo.text);
+      setIsEditing(false);
     }
   };
 
@@ -29,13 +32,24 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
     }
   };
 
+  const formattedDate = new Date(todo.createdAt).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric'
+  });
+
   return (
-    <div className={`todo-item ${todo.completed ? 'completed' : ''}`}>
+    <div 
+      className={`todo-item ${todo.completed ? 'completed' : ''}`}
+      role="listitem"
+    >
       <input
         type="checkbox"
         checked={todo.completed}
         onChange={() => onToggle(todo.id)}
         className="todo-checkbox"
+        id={`todo-checkbox-${todo.id}`}
+        aria-label={`Mark "${todo.text}" as ${todo.completed ? 'incomplete' : 'complete'}`}
       />
       
       {isEditing ? (
@@ -47,14 +61,21 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
           onKeyDown={handleKeyPress}
           className="todo-edit-input"
           autoFocus
+          maxLength={200}
+          aria-label="Edit todo text"
         />
       ) : (
-        <span
+        <label 
+          htmlFor={`todo-checkbox-${todo.id}`}
           className="todo-text"
           onDoubleClick={handleEdit}
+          title="Double-click to edit"
         >
-          {todo.text}
-        </span>
+          <span className="todo-text-content">{todo.text}</span>
+          <span className="todo-date" aria-label={`Created on ${formattedDate}`}>
+            {formattedDate}
+          </span>
+        </label>
       )}
       
       <div className="todo-actions">
@@ -63,16 +84,18 @@ const TodoItem = ({ todo, onToggle, onDelete, onUpdate }) => {
             <button
               onClick={handleEdit}
               className="todo-action-btn edit-btn"
+              aria-label={`Edit todo: ${todo.text}`}
               title="Edit todo"
             >
-              ✏️
+              <span aria-hidden="true">✏️</span>
             </button>
             <button
               onClick={() => onDelete(todo.id)}
               className="todo-action-btn delete-btn"
+              aria-label={`Delete todo: ${todo.text}`}
               title="Delete todo"
             >
-              🗑️
+              <span aria-hidden="true">🗑️</span>
             </button>
           </>
         )}
