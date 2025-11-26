@@ -1,11 +1,17 @@
 .add-todo-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.add-todo-input-wrapper {
+  flex: 1 1 250px;
 }
 
 .add-todo-input {
-  flex: 1;
+  width: 100%;
   padding: 12px;
   font-size: 16px;
   border: 2px solid #ddd;
@@ -15,9 +21,34 @@
 
 .add-todo-input:focus {
   border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.add-todo-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+.char-count {
+  color: #666;
+}
+
+.form-error {
+  color: #d90429;
+}
+
+.add-todo-priority {
+  flex: 0 0 140px;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
 }
 
 .add-todo-button {
+  flex: 0 0 auto;
   padding: 12px 24px;
   background-color: #667eea;
   color: white;
@@ -26,10 +57,27 @@
   font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
 }
 
-.add-todo-button:hover {
+.add-todo-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-todo-button:hover:not(:disabled) {
   background-color: #5568d3;
+}
+
+@media (max-width: 600px) {
+  .add-todo-form {
+    flex-direction: column;
+  }
+
+  .add-todo-priority,
+  .add-todo-button {
+    width: 100%;
+  }
 }
 
 

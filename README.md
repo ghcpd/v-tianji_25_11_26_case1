@@ -7,23 +7,21 @@ A React-based todo application with various UI issues and areas for improvement.
 - Add, edit, and delete todos
 - Mark todos as completed
 - Filter todos (All, Active, Completed)
-- Statistics panel showing todo counts
+- **Search + sort** todos (by created date or priority)
+- **Priority tags** (High/Medium/Low) with badges
+- Statistics panel with **completion progress bar**
 - Local storage persistence
+- Inline editing with validation and duplicate detection
+- Responsive, accessible UI with improved focus states
 
-## UI Issues to Address
+## UI Improvements Implemented
 
-This application contains several UI/UX issues that need improvement:
-
-1. **Responsive Design**: The layout may not work well on mobile devices
-2. **Accessibility**: Missing ARIA labels and keyboard navigation improvements
-3. **Visual Feedback**: Limited loading states, transitions, and animations
-4. **Error Handling**: No visual error messages or validation feedback
-5. **Color Contrast**: Some text may not meet WCAG accessibility standards
-6. **Button States**: Missing disabled states and better hover effects
-7. **Empty States**: Could be more engaging
-8. **Form Validation**: No visual feedback for invalid inputs
-9. **Animations**: Missing smooth transitions and micro-interactions
-10. **Typography**: Font sizes and spacing could be improved
+- **Responsive layout** across header, filters, and forms
+- **Accessibility**: sr-only labels, aria-live regions, aria-pressed, progressbar, focus rings
+- **Validation feedback**: Empty/duplicate todo messages, disabled states
+- **Visual polish**: Priority badges, hover states, subtle animations (with reduced-motion support)
+- **Empty state** copy remains clear and centered
+- **Keyboard support**: Enter/Escape in edit mode; explicit Save/Cancel controls
 
 ## Getting Started
 
@@ -66,7 +64,12 @@ src/
 
 - `npm start` - Runs the app in development mode
 - `npm build` - Builds the app for production
-- `npm test` - Launches the test runner
+- `npm test` / `npm run test:unit` - Launches Jest/RTL test runner (CI-friendly)
+- `npm run test:e2e` - Runs Playwright end-to-end tests (requires browsers: `npx playwright install chromium`)
+- `npm run test:all` - Runs unit then e2e tests
+
+### E2E Notes
+Playwright expects the app on `http://localhost:3000`. The config will auto-start a dev server (`npm start`). If the port is busy, stop other processes or adjust `playwright.config.js`.
 
 ## Technologies Used
 
