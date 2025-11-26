@@ -9,12 +9,14 @@ const FilterBar = ({ currentFilter, onFilterChange }) => {
   ];
 
   return (
-    <div className="filter-bar">
+    <div className="filter-bar" role="tablist" aria-label="Todo Filters">
       {filters.map(filter => (
         <button
           key={filter.id}
           onClick={() => onFilterChange(filter.id)}
           className={`filter-button ${currentFilter === filter.id ? 'active' : ''}`}
+          role="tab"
+          aria-pressed={currentFilter === filter.id}
         >
           {filter.label}
         </button>

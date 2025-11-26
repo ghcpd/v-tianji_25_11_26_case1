@@ -68,6 +68,36 @@ src/
 - `npm build` - Builds the app for production
 - `npm test` - Launches the test runner
 
+## Changes, Fixes, and Improvements
+
+This project includes the following UI improvements and bug fixes:
+
+- Confirm deletion of individual todo items to prevent accidental deletion
+- Confirm clearing all completed todos
+- Replace onBlur edit save with explicit Save/Cancel buttons to avoid accidental commits
+- Disable Add button when input is empty and add aria-disabled attribute
+- Add ARIA attributes for filter buttons and role on filter bar for keyboard users
+- Add accessible progress indicator to `StatsPanel` showing completed percentage
+- Styling improvements for edit buttons and disabled states
+- Added comprehensive unit and integration tests using React Testing Library
+
+## Test & Run Commands
+
+Install dependencies:
+```powershell
+npm install
+```
+
+Run tests:
+```powershell
+npm test -- --watchAll=false
+```
+
+Start the app:
+```powershell
+npm start
+```
+
 ## Technologies Used
 
 - React 18.2.0
