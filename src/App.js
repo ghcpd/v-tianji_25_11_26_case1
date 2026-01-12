@@ -12,7 +12,11 @@ function App() {
   useEffect(() => {
     const savedTodos = localStorage.getItem('todos');
     if (savedTodos) {
-      setTodos(JSON.parse(savedTodos));
+      try {
+        setTodos(JSON.parse(savedTodos));
+      } catch (error) {
+        console.error('Failed to parse stored todos:', error);
+      }
     }
   }, []);
 
@@ -66,13 +70,13 @@ function App() {
   };
 
   return (
-    <div className="app">
-      <header className="app-header">
+    <div className="app" role="application" aria-label="Todo application">
+      <header className="app-header" role="banner">
         <h1>Todo Application</h1>
         <p>Manage your tasks efficiently</p>
       </header>
       
-      <div className="app-container">
+      <main className="app-container" role="main">
         <StatsPanel stats={stats} />
         
         <AddTodoForm onAdd={addTodo} />
@@ -90,11 +94,15 @@ function App() {
         />
         
         {stats.completed > 0 && (
-          <button onClick={clearCompleted} className="clear-button">
-            Clear Completed
+          <button 
+            onClick={clearCompleted} 
+            className="clear-button"
+            aria-label={`Clear ${stats.completed} completed todos`}
+          >
+            Clear Completed ({stats.completed})
           </button>
         )}
-      </div>
+      </main>
     </div>
   );
 }
